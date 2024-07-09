@@ -15,3 +15,31 @@ public sealed class ShipmentManager
     private ShipmentManager() { }
     public static ShipmentManager Instance => _instance;
 }
+
+
+
+Dependency Injection
+Dependency Injection is used to achieve Inversion of Control (IoC) between classes and their dependencies.
+
+Implementation
+Startup.cs configures services for dependency injection.
+
+public void ConfigureServices(IServiceCollection services)
+{
+    services.AddControllers();
+    services.AddSingleton<IRepository<Shipment>, ShipmentRepository>();
+}
+
+
+Strategy
+The Strategy pattern is used to create a family of algorithms, encapsulate each one, and make them interchangeable.
+
+Implementation
+Shipping cost calculation strategies are implemented using the Strategy pattern.
+
+
+`public interface IShippingStrategy
+{
+    decimal CalculateShippingCost(Shipment shipment);
+}
+`
