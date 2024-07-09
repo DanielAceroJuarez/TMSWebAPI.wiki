@@ -1,7 +1,6 @@
 
 #### Unit Testing
 
-```markdown
 # Unit Testing
 
 Unit tests ensure the reliability and correctness of the system. The TMS Web API uses NUnit for unit testing.
