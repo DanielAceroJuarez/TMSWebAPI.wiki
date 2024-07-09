@@ -60,24 +60,4 @@ public void GetShipment_ShouldReturnShipment()
 #### Additional test cases should be added for updating and deleting shipments.
 
 
-#### Extension Methods
 
-# Extension Methods
-
-Extension methods allow you to add new methods to existing types without modifying the original type.
-
-## ShipmentExtensions
-
-Provides an extension method for calculating the shipping cost.
-
-### Implementation
-
-```csharp
-public static class ShipmentExtensions
-{
-    public static decimal CalculateShippingCost(this Shipment shipment, decimal ratePerKg)
-    {
-        return shipment.Weight * ratePerKg;
-    }
-}
-```
