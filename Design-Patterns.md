@@ -25,12 +25,12 @@ Dependency Injection is used to achieve Inversion of Control (IoC) between class
 Implementation
 Startup.cs configures services for dependency injection.
 
-``
-public void ConfigureServices(IServiceCollection services)
+`public void ConfigureServices(IServiceCollection services)
 {
     services.AddControllers();
     services.AddSingleton<IRepository<Shipment>, ShipmentRepository>();
-}
+}`
+
 
 
 Strategy
@@ -44,4 +44,25 @@ Shipping cost calculation strategies are implemented using the Strategy pattern.
 {
     decimal CalculateShippingCost(Shipment shipment);
 }
+
+public class StandardShippingStrategy : IShippingStrategy
+{
+    public decimal CalculateShippingCost(Shipment shipment)
+    {
+        return shipment.Weight * 1.5m; // Example rate
+    }
+}
+
+
+public class ExpressShippingStrategy : IShippingStrategy
+{
+    public decimal CalculateShippingCost(Shipment shipment)
+    {
+        return shipment.Weight * 2.5m; // Example rate
+    }
+}
+
 `
+
+
+
