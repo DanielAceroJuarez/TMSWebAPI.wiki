@@ -1,5 +1,7 @@
 # Design Patterns
 
+```markdown
+
 ## Singleton
 
 The Singleton pattern is used to ensure that a class has only one instance and provides a global point of access to it.
@@ -7,14 +9,13 @@ The Singleton pattern is used to ensure that a class has only one instance and p
 ### Implementation
 "ShipmentManager" is implemented as a singleton.
 
-`
+```csharp
 public sealed class ShipmentManager
 {
     private static readonly ShipmentManager _instance = new ShipmentManager();
     private ShipmentManager() { }
     public static ShipmentManager Instance => _instance;
 }
-`
 
 
 
@@ -25,11 +26,12 @@ Dependency Injection is used to achieve Inversion of Control (IoC) between class
 Implementation
 Startup.cs configures services for dependency injection.
 
-`public void ConfigureServices(IServiceCollection services)
+```csharp
+public void ConfigureServices(IServiceCollection services)
 {
     services.AddControllers();
     services.AddSingleton<IRepository<Shipment>, ShipmentRepository>();
-}`
+}
 
 
 
@@ -39,8 +41,8 @@ The Strategy pattern is used to create a family of algorithms, encapsulate each 
 Implementation
 Shipping cost calculation strategies are implemented using the Strategy pattern.
 
-
-`public interface IShippingStrategy
+```csharp
+public interface IShippingStrategy
 {
     decimal CalculateShippingCost(Shipment shipment);
 }
@@ -62,7 +64,6 @@ public class ExpressShippingStrategy : IShippingStrategy
     }
 }
 
-`
 
 
 
