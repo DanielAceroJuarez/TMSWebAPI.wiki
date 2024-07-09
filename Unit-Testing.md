@@ -39,3 +39,45 @@ public void AddShipment_ShouldAddShipment()
 
     Assert.AreEqual(shipment, retrievedShipment);
 }
+```
+
+GetShipment_ShouldReturnShipment
+Tests that a shipment is retrieved correctly.
+
+```csharp
+[Test]
+public void GetShipment_ShouldReturnShipment()
+{
+    var shipment = new Shipment(2, "Chicago", "Houston", DateTime.Now, 200);
+    _repository.Add(shipment);
+    var retrievedShipment = _repository.Get(2);
+
+    Assert.AreEqual(shipment, retrievedShipment);
+}
+
+```
+
+Additional test cases should be added for updating and deleting shipments.
+
+
+#### Extension Methods
+
+# Extension Methods
+
+Extension methods allow you to add new methods to existing types without modifying the original type.
+
+## ShipmentExtensions
+
+Provides an extension method for calculating the shipping cost.
+
+### Implementation
+
+```csharp
+public static class ShipmentExtensions
+{
+    public static decimal CalculateShippingCost(this Shipment shipment, decimal ratePerKg)
+    {
+        return shipment.Weight * ratePerKg;
+    }
+}
+```
