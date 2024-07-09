@@ -20,7 +20,7 @@ public static class ShipmentExtensions
 }
 ```
 
-Usage Example
+### Usage Example
 
 ```csharp
 var shipment = new Shipment(1, "New York", "Los Angeles", DateTime.Now, 100);
